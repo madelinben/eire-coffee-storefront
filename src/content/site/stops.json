@@ -1,7 +1,7 @@
 [
   {
     "title": "Sample weekly pitch",
-    "date": "2026-10-10",
+    "date": "2027-01-09",
     "startTime": "09:00",
     "endTime": "14:00",
     "kind": "pitch",
@@ -15,7 +15,7 @@
   },
   {
     "title": "Sample market day",
-    "date": "2026-10-17",
+    "date": "2027-01-16",
     "startTime": "10:00",
     "endTime": "16:00",
     "kind": "market",
@@ -29,7 +29,7 @@
   },
   {
     "title": "Private event",
-    "date": "2026-10-24",
+    "date": "2027-01-23",
     "startTime": "12:00",
     "endTime": "17:00",
     "kind": "private",
