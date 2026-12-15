@@ -24,7 +24,9 @@
     "check:site": "node scripts/check-site-quality.mjs",
     "lhci": "npx --yes @lhci/cli@0.15.1 autorun --config=lighthouserc.cjs",
     "baseline:update": "node scripts/check-site-quality.mjs --update-baseline",
-    "images:brand": "node scripts/generate-brand-images.mjs"
+    "images:brand": "node scripts/generate-brand-images.mjs",
+    "images:flow": "node scripts/generate-flow-background.mjs",
+    "images:celtic": "node scripts/generate-celtic-pattern.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.0.0",
@@ -61,16 +63,6 @@
     "onlyBuiltDependencies": [
       "esbuild",
       "sharp"
-    ],
-    "overrides": {
-      "vite@>=8.3.0 <=8.3.2": "8.3.3",
-      "zod@<4.6.6": "4.6.6",
-      "undici@>=8.0.0 <8.12.2": "8.12.2",
-      "fast-uri@>=3.0.0 <3.1.9": "3.1.9",
-      "fast-uri@>=3.1.3 <3.1.9": "3.1.9",
-      "minimatch@>=7.0.0 <11.0.1": "11.0.1",
-      "astro@<=7.4.4": "7.4.5",
-      "astro@>=5.14.3 <=7.4.6": "7.4.7"
-    }
+    ]
   }
 }

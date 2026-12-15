@@ -1,0 +1,19 @@
+---
+/**
+ * The logo lighthouse as a living scene: the tower with a sweeping lantern beam and two gulls gliding, all from the real
+ * logo (BrandMark masks). The gulls sit where the logo has them, as percentages of the tower's box. Motion is CSS only
+ * (`beam-cone`, `gull` in global.css) and stops under prefers-reduced-motion. Decorative.
+ */
+import BrandMark from '@/features/site-shell/views/components/BrandMark.astro';
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<span aria-hidden="true" class={`relative inline-block ${className}`} style="aspect-ratio:743/687">
+  <span class="beam-cone"></span>
+  <BrandMark name="lighthouse" class="absolute inset-0 size-full" />
+  <BrandMark name="gull-a" class="gull absolute" style="left:0.27%;top:41.19%;width:21.67%;--d:-2s" />
+  <BrandMark name="gull-b" class="gull absolute" style="left:14.94%;top:55.46%;width:14.67%;--d:-5s" />
+</span>

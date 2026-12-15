@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import green from '@/assets/flow-green.webp';
+import sage from '@/assets/flow-sage.webp';
+import orange from '@/assets/flow-orange.webp';
+import tricolour from '@/assets/flow-tricolour.webp';
+
+interface Props {
+  /**
+   * The infusion: a bold base along the bottom edge (forest, sage or mango), streaks above it, and gas that thins to
+   * transparent, so it melts into the cream or tint above. `tricolour` is the whole drink as an opaque panel.
+   * Match the base to the panel it touches: forest for the footer and hire band, sage for page banners.
+   */
+  kind: 'green' | 'sage' | 'orange' | 'tricolour';
+  /** Turn it upside down, base along the top edge: the infusion runs down from the panel above. */
+  flip?: boolean;
+  /** `thin` sits under a page banner (may be on screen at load, so it never waits for the scroll reveal). */
+  size?: 'thin' | 'full';
+}
+const { kind, flip = false, size = 'full' } = Astro.props;
+const full = size === 'full';
+const src = { green, sage, orange, tricolour }[kind];
+// Height follows the width so the picture keeps its proportions; the cut falls on the faint gas, never the base.
+const height = kind === 'tricolour' ? 'clamp(14rem, 30vw, 28rem)' : full ? 'clamp(9rem, 22vw, 20rem)' : 'clamp(5rem, 12vw, 9rem)';
+---
+
+<div aria-hidden="true" data-reveal={full ? 'fade' : undefined} class={`flow ${kind === 'tricolour' ? 'flow-panel' : ''}`} style={`height:${height}`}>
+  <div class={`flow-flip ${flip ? 'flow-flipped' : ''}`}>
+    <Image src={src} alt="" widths={[960, 1920]} sizes="100vw" loading="lazy" decoding="async" class="flow-image" />
+  </div>
+</div>

@@ -32,6 +32,8 @@ Agent bind. Gates + scripts. Prose in `docs/`.
 | `typecheck` | `astro check` |
 | `check` | `check:entry-files` → `lint:fix` → `lint` → `typecheck` |
 | `images:brand` | render `og-default.png`, `apple-touch-icon.png` and `favicon.svg` from the palette and font (needs the Playwright browser) |
+| `images:flow` | render the marbled infusion bands `src/assets/flow-green.webp`, `flow-sage.webp`, `flow-tricolour.webp` |
+| `images:celtic` | render the repeating Celtic knot `src/assets/brand/celtic-knot.svg` |
 | `baseline:update` | rewrite `scripts/size-baseline.json` after intended size growth |
 | `lhci` | Lighthouse CI against `dist` (`lighthouserc.cjs`) |
 | `check:site` | SEO + schema.org + performance budgets on the built site (after `build`) |

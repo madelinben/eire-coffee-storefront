@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+<rect width="100" height="100" fill="#000"/>
+<g fill="none" stroke="#fff" stroke-width="9"><circle cx="0" cy="0" r="63"/><circle cx="100" cy="0" r="63"/><circle cx="0" cy="100" r="63"/><circle cx="100" cy="100" r="63"/></g><g fill="none" stroke="#000" stroke-width="5"><circle cx="0" cy="0" r="63"/><circle cx="100" cy="0" r="63"/><circle cx="0" cy="100" r="63"/><circle cx="100" cy="100" r="63"/></g>
+<g fill="none" stroke="#000" stroke-width="15.8"><path d="M56.03 45.12A63 63 0 0 1 45.01 30.74"/><path d="M45.12 43.97A63 63 0 0 1 30.74 54.99"/><path d="M54.88 56.03A63 63 0 0 1 69.26 45.01"/><path d="M43.97 54.88A63 63 0 0 1 54.99 69.26"/></g>
+<g fill="none" stroke="#fff" stroke-width="9"><path d="M56.47 27.93A63 63 0 0 1 41.64 47.28"/><path d="M27.93 43.53A63 63 0 0 1 47.28 58.36"/><path d="M72.07 56.47A63 63 0 0 1 52.72 41.64"/><path d="M43.53 72.07A63 63 0 0 1 58.36 52.72"/></g><g fill="none" stroke="#000" stroke-width="5"><path d="M56.47 27.93A63 63 0 0 1 41.64 47.28"/><path d="M27.93 43.53A63 63 0 0 1 47.28 58.36"/><path d="M72.07 56.47A63 63 0 0 1 52.72 41.64"/><path d="M43.53 72.07A63 63 0 0 1 58.36 52.72"/></g>
+</mask>
+<rect width="100" height="100" mask="url(#m)"/>
+</svg>

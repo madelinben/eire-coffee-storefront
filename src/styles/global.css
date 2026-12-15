@@ -97,20 +97,115 @@ p {
   @apply font-sans text-xs font-semibold uppercase tracking-[0.28em];
 }
 .btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-7 py-3 font-sans text-sm font-semibold uppercase tracking-[0.14em];
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[2px] border border-transparent px-8 py-3 font-sans text-xs font-medium uppercase tracking-[0.24em];
 }
 .btn-primary {
-  @apply bg-primary text-primary-foreground;
+  @apply border-primary bg-primary text-primary-foreground;
 }
 .btn-accent {
-  @apply bg-accent text-accent-foreground;
+  @apply border-accent bg-accent text-accent-foreground;
 }
 .btn-outline {
-  @apply border border-current bg-transparent;
+  @apply border-current bg-transparent;
+}
+@media (hover: hover) {
+  .btn-primary:hover,
+  .btn-accent:hover {
+    @apply border-accent bg-accent text-accent-foreground;
+  }
+  .btn-accent:hover {
+    background-color: color-mix(in srgb, var(--accent) 82%, white);
+  }
+  .btn-outline:hover {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
 }
 .card {
   @apply rounded-3xl border border-border bg-card;
 }
+}
+
+/* ---- Brand marks and the Celtic knot ground ----
+   `.brand-mark` paints currentColor through an alpha mask (BrandMark.astro). The knot is a seamless SVG (pnpm images:celtic).
+   The page ground is solid; add `.celtic` to a panel for the knot in that panel's ink, `.celtic-light` on cream. */
+.beam-cone {
+  position: absolute;
+  left: 50.7%;
+  top: -10%;
+  width: 90%;
+  height: 70%;
+  transform-origin: 0 50%;
+  background: linear-gradient(to right, var(--accent), transparent 85%);
+  clip-path: polygon(0 50%, 100% 8%, 100% 92%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.brand-mark {
+  display: inline-block;
+  background-color: currentColor;
+  -webkit-mask: var(--mark) center / contain no-repeat;
+  mask: var(--mark) center / contain no-repeat;
+}
+.celtic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask: url('../assets/brand/celtic-knot.svg') 0 0 / var(--knot-size, 150px) auto repeat;
+  mask: url('../assets/brand/celtic-knot.svg') 0 0 / var(--knot-size, 150px) auto repeat;
+}
+.celtic {
+  position: relative;
+  isolation: isolate;
+}
+.celtic-light {
+  --celtic-ink: var(--secondary);
+  --celtic-opacity: 0.16;
+}
+.celtic::before {
+  background-color: var(--celtic-ink, var(--primary-foreground));
+  opacity: var(--celtic-opacity, 0.07);
+}
+
+/* ---- Flow: marbled infusion bands (scripts/generate-flow-background.mjs) laid between panels.
+   A bold base sits flush against the panel below, streaks climb from it, and the gas at the top is transparent, so the
+   band melts into the ground above. It drifts side to side (transform only). ---- */
+.flow {
+  position: relative;
+  overflow: hidden;
+  pointer-events: none;
+}
+.flow-flip {
+  position: absolute;
+  inset: 0;
+  /* Feather the far edge so the gas never ends on a line (base stays solid; the mask flips with the band). */
+  -webkit-mask-image: linear-gradient(to top, #000 0, #000 10%, rgba(0, 0, 0, 0.7) 28%, rgba(0, 0, 0, 0.3) 60%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0, #000 10%, rgba(0, 0, 0, 0.7) 28%, rgba(0, 0, 0, 0.3) 60%, transparent 100%);
+}
+/* The tricolour panel has no flush edge: it dissolves into the page at both ends. */
+.flow-panel .flow-flip {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 26%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 26%, #000 74%, transparent 100%);
+}
+.flow-flipped {
+  transform: scaleY(-1);
+}
+.flow-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: bottom;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes flow-drift-a {
+    from { transform: translate3d(-5%, 0, 0) scale(1.1); }
+    to { transform: translate3d(5%, 0, 0) scale(1.22); }
+  }
+  .flow-image { animation: flow-drift-a 26s ease-in-out infinite alternate; }
 }
 
 /* Scroll reveals: hidden state only applies when motion is allowed and JS has marked <html>. */
@@ -126,6 +221,7 @@ p {
 .motion [data-reveal='left'] { transform: translateX(-28px); }
 .motion [data-reveal='right'] { transform: translateX(28px); }
 .motion [data-reveal='scale'] { transform: scale(0.94); }
+.motion [data-reveal='fade'] { transform: none; transition-duration: 1.4s; }
 
 .tilt { transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.4s; }
 @media (hover: hover) {
@@ -138,6 +234,7 @@ p {
     from { transform: rotate(-7deg); opacity: 0.35; }
     to { transform: rotate(5deg); opacity: 0.7; }
   }
+  .beam-cone { animation: beam-sweep 5.5s ease-in-out infinite alternate; }
   .beam {
     transform-box: view-box;
     transform-origin: 200px 150px;

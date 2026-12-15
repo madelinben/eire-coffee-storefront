@@ -29,6 +29,10 @@ Calm, warm, unhurried, a little poetic. Flat single-colour illustration in the l
 
 Gold (`--accent`) as text on cream fails AA: use `--ring` for gold text on light grounds. Muted text on sage fails AA: use `--secondary-foreground` there.
 
+## Flow
+
+The @eire_coffee mango-matcha drink is the brand gradient: coffee infusing, a bold base at the bottom, streaks and tendrils climbing from it, thinning to faint gas. `pnpm images:flow` renders it (domain-warped, vertically stretched noise; tweak the script, not the files) as `flow-green` (forest base), `flow-sage` (sage base), both with transparent gas, and `flow-tricolour` (matcha top, milk middle, mango bottom; opaque). `FlowDivider.astro` takes `kind` and `flip` (base at the top). Match the base colour to the panel it touches: forest for the footer and hire band, sage under page banners. Vary the page between solid panels, knot panels, `bg-muted`, these bands, and the tricolour panel mid-page. The image drifts with `transform` only and the band fades in on scroll. Never put text on it.
+
 ## Shared classes
 
 `.btn` + `.btn-primary | .btn-accent | .btn-outline`, `.card`, `.eyebrow`, `.field`, `.cal-day`, `.cal-stop` live in `@layer components` so utilities (`bg-primary`) still win. Pair buttons with `.press`.
@@ -58,3 +62,10 @@ Fraunces (variable, serif) for headings, Inter (variable) for body, both self-ho
 ## Pictures
 
 Real photos are uploaded in the admin (`src/assets/uploads`, listed in `pictures.json`). Until then the illustration leads. The earlier venture's photo (`capuchin-hale-interior`) is used on the story page only. Photos with identifiable customers or children are not used. `pnpm images:brand` renders `og-default.png`, `apple-touch-icon.png` and `favicon.svg` from the palette and font.
+
+## Logo and knot ground
+
+- `src/assets/brand/{lighthouse,eire-wordmark,tagline}.webp` are alpha masks cut from the @eire_coffee logo. Render them with `BrandMark.astro` (ink is `currentColor`); `Logo.astro` and the `lighthouse` illustration use them. Replace the files, not the components, if the logo is redrawn.
+- `src/assets/brand/celtic-knot.svg` is a seamless repeating Celtic interlace, rendered by `pnpm images:celtic` (tweak the script, not the file). The page ground is solid. Add `celtic` to a panel for the knot in that panel's ink (`--celtic-ink`, `--celtic-opacity`, `--knot-size` tune it); `celtic-light` is the cream variant. Vary panels between solid cream, `bg-muted`, sage, forest and the knot versions.
+- Buttons and nav are square-cornered, small tracked caps; no pill shapes.
+- The shamrock is three heart leaves whose tips meet at the centre; keep that when editing it.

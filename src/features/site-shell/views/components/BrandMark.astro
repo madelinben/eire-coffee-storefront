@@ -1,0 +1,25 @@
+---
+/**
+ * The real @eire_coffee logo pieces (lighthouse, two gulls, wordmark, tagline), cut from the logo as alpha masks in `src/assets/brand`.
+ * Drawn in `currentColor` through a CSS mask, so the parent sets the ink. Decorative: the name and tagline are real text elsewhere.
+ */
+import lighthouse from '@/assets/brand/lighthouse.webp';
+import wordmark from '@/assets/brand/eire-wordmark.webp';
+import tagline from '@/assets/brand/tagline.webp';
+import gullA from '@/assets/brand/gull-a.webp';
+import gullB from '@/assets/brand/gull-b.webp';
+
+interface Props {
+  name: 'lighthouse' | 'wordmark' | 'tagline' | 'gull-a' | 'gull-b';
+  class?: string;
+  style?: string;
+}
+const { name, class: className = '', style = '' } = Astro.props;
+const art = { lighthouse, wordmark, tagline, 'gull-a': gullA, 'gull-b': gullB }[name];
+---
+
+<span
+  aria-hidden="true"
+  class={`brand-mark ${className}`}
+  style={`--mark:url(${art.src});aspect-ratio:${art.width}/${art.height};${style}`}
+></span>

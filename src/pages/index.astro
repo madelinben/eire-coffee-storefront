@@ -14,6 +14,7 @@ import ShopStrip from '@/features/product-browse/views/components/ShopStrip.astr
 import FaqTeaser from '@/features/faq-browse/views/components/FaqTeaser.astro';
 import FollowBand from '@/features/contact-hub/views/components/FollowBand.astro';
 import TickerBand from '@/features/site-shell/views/components/TickerBand.astro';
+import FlowDivider from '@/features/site-shell/views/components/FlowDivider.astro';
 import OrnamentDivider from '@/features/site-shell/views/components/OrnamentDivider.astro';
 import { stopEventNode } from '@/features/site-seo/utilities/schema-nodes';
 import { getProductsServer } from '@/data/Product/get-products-server';
@@ -38,6 +39,7 @@ const image = toAbsolute(site, '/og-default.png');
 >
   <CartLauncher slot="actions" client:idle />
   <HomeHero />
+  <FlowDivider kind="sage" flip />
 
   <section class="mx-auto grid max-w-6xl gap-10 px-6 pb-4 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
     <NextStopCard stop={next} class="relative -mt-16 shadow-2xl shadow-primary/20 lg:-mt-24" />
@@ -51,11 +53,15 @@ const image = toAbsolute(site, '/og-default.png');
   <OrnamentDivider />
   <StoryValues />
   <TickerBand words={siteContent.home.ticker} tone="sage" />
-  <MenuPreview />
+  <div class="bg-muted"><MenuPreview /><FlowDivider kind="green" /></div>
   <HireTeaser />
-  <VentureTeaser />
-  <PhotoStrip />
+  <FlowDivider kind="orange" flip />
+  <div class="celtic celtic-light">
+    <VentureTeaser />
+    <PhotoStrip />
+  </div>
+  <FlowDivider kind="tricolour" />
   <ShopStrip products={products} />
-  <FaqTeaser />
+  <div class="bg-muted"><FaqTeaser /></div>
   <FollowBand />
 </PageLayout>

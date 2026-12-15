@@ -1,5 +1,41 @@
 [
   {
+    "id": "trailer-open-hatch",
+    "alt": "The sage-green Éire Coffee trailer with its serving hatch raised and the arched door open, parked in the sun.",
+    "gallery": true,
+    "hero": false
+  },
+  {
+    "id": "tricolour-mango-matcha",
+    "alt": "The Tricolour: an iced mango matcha in a tall glass, orange at the bottom swirling through white into green at the top, held up in the trailer.",
+    "gallery": true,
+    "hero": false
+  },
+  {
+    "id": "trailer-in-sun",
+    "alt": "The Éire Coffee trailer in sage green with the lighthouse and shamrock logo on the side, under a blue sky.",
+    "gallery": true,
+    "hero": false
+  },
+  {
+    "id": "trailer-side-handle",
+    "alt": "Close view of the Éire Coffee trailer side with the éire lettering, the @eire_coffee handle and the raised hatch.",
+    "gallery": true,
+    "hero": false
+  },
+  {
+    "id": "launch-board",
+    "alt": "A letter board in front of the trailer reading Eire Coffee coming 18 Oct.",
+    "gallery": true,
+    "hero": false
+  },
+  {
+    "id": "iced-latte-can",
+    "alt": "A hand holding an iced latte in a can in front of the trailer's white éire lettering.",
+    "gallery": true,
+    "hero": false
+  },
+  {
     "id": "capuchin-hale-interior",
     "alt": "Inside Capuchin Coffee in Hale: dark green banquette seating, reclaimed-wood tables, filament bulbs and trailing plants beside the open front door and coffee bar.",
     "gallery": false,

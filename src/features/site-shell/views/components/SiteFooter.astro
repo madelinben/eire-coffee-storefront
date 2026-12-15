@@ -2,7 +2,7 @@
 import { withBase } from '@/utilities/with-base';
 import { SERVICE_AREA, SITE_TAGLINE, socialLinks } from '@/data/Content/settings';
 import Logo from '@/features/site-shell/views/components/Logo.astro';
-import Illustration from '@/features/site-shell/views/components/Illustration.astro';
+import BrandMark from '@/features/site-shell/views/components/BrandMark.astro';
 
 const links = [
   { href: withBase('/calendar/'), label: 'Where is the trailer?' },
@@ -20,12 +20,11 @@ const socials = [
 ].filter((link) => typeof link === 'object');
 ---
 
-<footer class="relative overflow-hidden bg-primary text-primary-foreground">
-  <Illustration name="lighthouse" cut="var(--primary)" class="pointer-events-none absolute -bottom-10 -right-10 hidden h-[26rem] w-auto text-secondary opacity-20 md:block" />
+<footer class="celtic relative overflow-hidden bg-primary text-primary-foreground">
   <div class="relative mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
     <div>
       <div class="text-6xl"><Logo /></div>
-      <p class="mt-6 font-display text-2xl italic text-accent">{SITE_TAGLINE}</p>
+      <p class="mt-6 text-accent"><span class="sr-only">{SITE_TAGLINE}</span><BrandMark name="tagline" class="h-4 sm:h-5" /></p>
       <p class="mt-3 max-w-sm text-sm">A mobile coffee trailer based in Chester, serving {SERVICE_AREA}.</p>
     </div>
     <nav aria-label="Footer">

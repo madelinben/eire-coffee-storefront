@@ -2,6 +2,7 @@
 import { withBase } from '@/utilities/with-base';
 import '@/styles/global.css';
 import SiteHeader from '@/features/site-shell/views/components/SiteHeader.astro';
+import FlowDivider from '@/features/site-shell/views/components/FlowDivider.astro';
 import SiteFooter from '@/features/site-shell/views/components/SiteFooter.astro';
 import PageSeo from '@/features/site-seo/views/components/PageSeo.astro';
 import fraunces from '@/assets/fonts/fraunces-latin-wght-normal.woff2?url';
@@ -39,6 +40,7 @@ interface Props {
   <body>
     <SiteHeader><slot name="actions" slot="actions" /></SiteHeader>
     <main id="main"><slot /></main>
+    <FlowDivider kind="green" />
     <SiteFooter />
     <script>
       import { startScrollReveals } from '@/features/site-shell/utilities/scroll-reveal';

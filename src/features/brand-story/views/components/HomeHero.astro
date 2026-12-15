@@ -12,7 +12,7 @@ const heroImage = heroPicture ? pictureImages.get(heroPicture.id) : undefined;
 const [first = headline, ...rest] = headline.split('. ');
 ---
 
-<section class="relative isolate overflow-hidden bg-secondary text-secondary-foreground">
+<section class="celtic relative isolate overflow-hidden bg-secondary [--celtic-ink:var(--primary)] [--celtic-opacity:0.1] text-secondary-foreground">
   <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-28 pt-14 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1.15fr_0.85fr] lg:pb-32 lg:pt-10">
     <div>
       <p class="hero-rise eyebrow" style="--i:0">Mobile coffee trailer · {SERVICE_AREA}</p>
